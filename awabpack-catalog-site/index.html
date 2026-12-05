@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كتالوج أواب باك</title>
+<meta name="description" content="كتالوج أواب باك: عبوات وصواني بلاستيك بطريقة التشكيل بالفاكيوم">
+<meta property="og:title" content="كتالوج أواب باك">
+<meta property="og:description" content="عبوات وصواني بلاستيك بتصميم مخصوص لمنتجك">
+<meta property="og:image" content="assets/l/01.jpg">
+<link rel="icon" href="assets/favicon.png">
+<style>
+@font-face{font-family:Cairo;font-weight:600;src:url(assets/fonts/cairo-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Cairo;font-weight:800;src:url(assets/fonts/cairo-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/fonts/cairo-arabic-900-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Cairo;font-weight:600;src:url(assets/fonts/cairo-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Cairo;font-weight:800;src:url(assets/fonts/cairo-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --ink:#1b1b1d;
+  --crimson:#7a0f16;
+  --crimson-deep:#5e0b11;
+  --paper:#fff;
+  --ratio:.7085;
+  --w:300px; --h:423px;
+  --head:68px; --foot:104px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--crimson);color:#fff;font-family:Cairo,system-ui,sans-serif;font-weight:600;overflow:hidden;position:relative}
+body::before{content:"";position:fixed;width:96vmax;height:96vmax;border-radius:50%;background:var(--ink);right:-34vmax;top:-66vmax;box-shadow:0 0 0 clamp(10px,1.6vmax,26px) var(--crimson-deep)}
+button,a{font-family:inherit;font-weight:800}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,44px);z-index:20}
+.brand img{height:46px;display:block}
+.contact{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:21px;text-decoration:none;font-size:16px;border:2px solid #fff;color:#fff;background:transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.solid{background:#fff;color:var(--ink)}
+.btn.solid:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* desktop book */
+#desk{position:fixed;inset:var(--head) 0 var(--foot) 0;display:flex;align-items:center;justify-content:center;perspective:2600px;z-index:5}
+.book{position:relative;width:calc(var(--w)*2);height:var(--h);transition:transform .9s cubic-bezier(.45,.05,.25,1);cursor:pointer}
+.shadow{position:absolute;top:2%;height:98%;width:var(--w);background:#000;filter:blur(26px);opacity:.55;transition:opacity .6s;pointer-events:none}
+.shadow.r{right:-1%}.shadow.l{left:-1%}
+.leaf{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden}
+.face.back{transform:rotateY(180deg)}
+.face img{width:100%;height:100%;display:block;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.face.front::after{background:linear-gradient(to right,rgba(0,0,0,.30),rgba(0,0,0,0) 7%)}
+.face.back::after{background:linear-gradient(to left,rgba(0,0,0,.30),rgba(0,0,0,0) 7%)}
+
+/* footer */
+footer{position:fixed;inset:auto 0 0 0;height:var(--foot);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 4px);z-index:20}
+.chips{display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 16px;border-radius:17px;border:0;background:rgba(0,0,0,.34);color:#fff;font-size:15px;cursor:pointer;transition:background .2s}
+.chip:hover{background:rgba(0,0,0,.55)}
+.chip.on{background:#fff;color:var(--ink)}
+.bar{display:flex;align-items:center;gap:14px}
+.nav{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;transition:opacity .2s,transform .15s}
+.nav:hover{transform:scale(1.06)}
+.nav:disabled{opacity:.3;cursor:default;transform:none}
+.nav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.count{min-width:150px;text-align:center;font-size:17px}
+.tool{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.tool:hover{background:#fff;color:var(--ink)}
+.tool svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* mobile slider */
+#mob{display:none;position:fixed;inset:var(--head) 0 var(--foot) 0;z-index:5;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;flex-direction:row}
+#mob::-webkit-scrollbar{display:none}
+#mob .pg{flex:none;width:100%;height:100%;scroll-snap-align:center;display:grid;place-items:center;padding:6px 18px}
+#mob img{max-width:100%;max-height:100%;aspect-ratio:var(--ratio);object-fit:contain;background:#fff;box-shadow:0 10px 36px rgba(0,0,0,.5)}
+body.m #desk{display:none}
+body.m #mob{display:flex}
+body.m .bar .nav,body.m #zoom{display:none}
+body.m .brand img{height:38px}
+body.m .btn{height:38px;padding:0 14px;font-size:15px}
+body.m .btn .t{display:none}
+body.m .btn{width:42px;padding:0;justify-content:center}
+body.m{--foot:96px}
+
+/* zoom */
+#zm{position:fixed;inset:0;background:rgba(20,20,22,.96);z-index:50;display:none;overflow:auto;padding:64px 20px 30px}
+#zm.open{display:block}
+#zm .row{display:flex;justify-content:center;gap:0;min-height:100%;align-items:flex-start;direction:ltr}
+#zm img{width:min(48vw,900px);height:auto;display:block;background:#fff}
+#zm .row.single img{width:min(70vw,1000px)}
+#zx{position:fixed;top:14px;left:18px;z-index:51}
+@media (prefers-reduced-motion:reduce){.book,.leaf,.shadow{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="assets/logo.png" alt="أواب باك"></div>
+  <nav class="contact">
+    <a class="btn" href="tel:+201023135348" aria-label="اتصل بنا"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1L6.600 10.800z"/></svg><span class="t">اتصل بنا</span></a>
+    <a class="btn solid" href="https://wa.me/201023135348" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.200 14.100c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l2 .9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg><span class="t">واتساب</span></a>
+  </nav>
+</header>
+
+<main id="desk" aria-label="كتالوج المنتجات">
+  <div class="book" id="book">
+    <div class="shadow l" id="shl"></div><div class="shadow r" id="shr"></div>
+  </div>
+</main>
+<main id="mob" aria-label="كتالوج المنتجات"></main>
+
+<footer>
+  <div class="chips" id="chips"></div>
+  <div class="bar">
+    <button class="tool" id="zoom" aria-label="تكبير الصفحة"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M10.500 8v5M8 10.500h5"/></svg></button>
+    <button class="nav" id="next" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="count" id="count" aria-live="polite"></div>
+    <button class="nav" id="prev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="tool" id="fs" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</footer>
+
+<div id="zm"><button class="tool" id="zx" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="row" id="zrow"></div></div>
+
+<script>
+(function(){
+  var TOTAL=12, N=TOTAL/2, RATIO=1000/1411;
+  var pad=function(n){return (n<10?'0':'')+n};
+  var src=function(n){return 'assets/p/'+pad(n)+'.jpg'};
+  var big=function(n){return 'assets/l/'+pad(n)+'.jpg'};
+  var $=function(id){return document.getElementById(id)};
+  var book=$('book'), mob=$('mob'), count=$('count'), chips=$('chips');
+  var cats=[['الغلاف',1],['صناعية',2],['غذائية',3],['تجميل',7],['طبية',10],['إكسسوارات موبايل',11],['التواصل',12]];
+
+  /* desktop leaves: leaf i = page 2i+1 (front), page 2i+2 (back) */
+  var leaves=[];
+  for(var i=0;i<N;i++){
+    var l=document.createElement('div'); l.className='leaf';
+    l.innerHTML='<div class="face front"><img alt="صفحة '+(2*i+1)+'" src="'+src(2*i+1)+'" draggable="false"></div>'+
+                '<div class="face back"><img alt="صفحة '+(2*i+2)+'" src="'+src(2*i+2)+'" draggable="false"></div>';
+    book.appendChild(l); leaves.push(l);
+  }
+  /* mobile pages */
+  for(var p=1;p<=TOTAL;p++){
+    var d=document.createElement('div'); d.className='pg';
+    d.innerHTML='<img alt="صفحة '+p+'" src="'+src(p)+'" '+(p>2?'loading="lazy"':'')+'>';
+    mob.appendChild(d);
+  }
+
+  var k=0, busy=0, isMob=false;
+  function zFor(i,flipped){return flipped? i+1 : N-i}
+  function place(){
+    leaves.forEach(function(l,i){var f=i<k; l.classList.toggle('flipped',f); l.style.zIndex=zFor(i,f)});
+    var w=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--w'))||300;
+    book.style.transform='translateX('+(k===0?(-w/2):(k===N?(w/2):0))+'px)';
+    $('shl').style.opacity=k===0?0:.55; $('shr').style.opacity=k===N?0:.55;
+    update();
+  }
+  function flip(i,toFlipped){
+    var l=leaves[i]; l.style.zIndex=100;
+    l.classList.toggle('flipped',toFlipped);
+    setTimeout(function(){l.style.zIndex=zFor(i,toFlipped)},450);
+  }
+  function go(t){
+    t=Math.max(0,Math.min(N,t)); if(t===k)return;
+    var dir=t>k?1:-1, step=Math.abs(t-k)>1?170:0, delay=0, w=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--w'))||300;
+    var cur=k;
+    while(cur!==t){ (function(c){ setTimeout(function(){flip(dir>0?c:c-1,dir>0)},delay) })(cur); cur+=dir; delay+=step; }
+    k=t;
+    setTimeout(function(){book.style.transform='translateX('+(k===0?(-w/2):(k===N?(w/2):0))+'px)'},0);
+    $('shl').style.opacity=k===0?0:.55; $('shr').style.opacity=k===N?0:.55;
+    update();
+  }
+  function label(){
+    if(isMob){var n=curMob(); return 'صفحة '+n+' من '+TOTAL}
+    if(k===0)return 'الغلاف'; if(k===N)return 'الغلاف الخلفي';
+    return 'الصفحات '+(2*k)+' - '+(2*k+1)+' من '+TOTAL;
+  }
+  function curMob(){var w=mob.clientWidth||1; return Math.min(TOTAL,Math.max(1,Math.round(Math.abs(mob.scrollLeft)/w)+1))}
+  function curPage(){return isMob?curMob():Math.max(1,Math.min(TOTAL,k===0?1:2*k))}
+  function update(){
+    count.textContent=label();
+    $('next').disabled=isMob?curMob()>=TOTAL:k>=N; $('prev').disabled=isMob?curMob()<=1:k<=0;
+    var cp=isMob?curMob():(k===0?1:(k===N?TOTAL:2*k)), act=0;
+    cats.forEach(function(c,i){if(cp>=c[1])act=i});
+    [].forEach.call(chips.children,function(b,i){b.classList.toggle('on',i===act)});
+  }
+  function goPage(n){
+    if(isMob){mob.children[n-1].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+    else go(Math.floor(n/2));
+  }
+  cats.forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c[0];b.onclick=function(){goPage(c[1])};chips.appendChild(b)});
+
+  /* controls: RTL, so "next" turns the right-hand page to the left */
+  function next(){ if(isMob){var n=curMob(); if(n<TOTAL)goPage(n+1)} else go(k+1) }
+  function prev(){ if(isMob){var n=curMob(); if(n>1)goPage(n-1)} else go(k-1) }
+  $('next').onclick=next; $('prev').onclick=prev;
+  document.addEventListener('keydown',function(e){
+    if($('zm').classList.contains('open')){if(e.key==='Escape')closeZoom();return}
+    if(e.key==='ArrowLeft'||e.key==='PageDown')next();
+    else if(e.key==='ArrowRight'||e.key==='PageUp')prev();
+    else if(e.key==='Home')goPage(1); else if(e.key==='End')goPage(TOTAL);
+  });
+  /* click halves + swipe */
+  var sx=null,sy=null,moved=false;
+  book.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;moved=false});
+  book.addEventListener('pointerup',function(e){
+    if(sx===null)return; var dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){ dx<0?next():prev(); return }
+    if(Math.abs(dx)<8&&Math.abs(dy)<8){ var r=book.getBoundingClientRect(); (e.clientX>r.left+r.width/2)?next():prev() }
+  });
+  mob.addEventListener('scroll',function(){update()},{passive:true});
+
+  /* fullscreen */
+  $('fs').onclick=function(){var d=document; if(d.fullscreenElement){d.exitFullscreen()}else if(d.documentElement.requestFullscreen){d.documentElement.requestFullscreen()}};
+  /* zoom */
+  function openZoom(){
+    var row=$('zrow'), pages;
+    if(k===0)pages=[1]; else if(k===N)pages=[TOTAL]; else pages=[2*k,2*k+1];
+    row.className='row'+(pages.length===1?' single':'');
+    row.innerHTML=pages.map(function(n){return '<img src="'+big(n)+'" alt="صفحة '+n+'">'}).join('');
+    $('zm').classList.add('open'); $('zm').scrollTop=0;
+  }
+  function closeZoom(){$('zm').classList.remove('open')}
+  $('zoom').onclick=openZoom; $('zx').onclick=closeZoom;
+  $('zm').addEventListener('click',function(e){if(e.target===$('zm')||e.target===$('zrow'))closeZoom()});
+
+  /* sizing */
+  function size(){
+    var vw=innerWidth, vh=innerHeight;
+    isMob = vw<760 || vh>vw*1.15;
+    document.body.classList.toggle('m',isMob);
+    var head=68, foot=isMob?96:104;
+    document.documentElement.style.setProperty('--foot',foot+'px');
+    var availH=vh-head-foot-28, availW=vw-48;
+    var h=Math.min(availH, (availW/2)/RATIO), w=h*RATIO;
+    document.documentElement.style.setProperty('--w',w+'px');
+    document.documentElement.style.setProperty('--h',h+'px');
+    place();
+  }
+  addEventListener('resize',size); size();
+  /* warm up the next spreads */
+  setTimeout(function(){for(var p=3;p<=TOTAL;p++){(new Image()).src=src(p)}},800);
+})();
+</script>
+</body>
+</html>
